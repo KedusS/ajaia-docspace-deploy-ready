@@ -1,0 +1,45 @@
+{
+  "users": [
+    {
+      "id": "u-alex",
+      "name": "Alex Owner",
+      "email": "alex@ajaia.demo"
+    },
+    {
+      "id": "u-riley",
+      "name": "Riley Reviewer",
+      "email": "riley@ajaia.demo"
+    },
+    {
+      "id": "u-sam",
+      "name": "Sam Shared",
+      "email": "sam@ajaia.demo"
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc-welcome",
+      "title": "Welcome to DocSpace",
+      "ownerId": "u-alex",
+      "content": "<h1>Welcome to DocSpace</h1><p>This lightweight editor supports rich text, file import, saving, reopening, and sharing.</p><ul><li>Create a document</li><li>Format content</li><li>Share with another seeded user</li></ul>",
+      "sharedWith": [
+        "u-riley"
+      ],
+      "attachments": [],
+      "createdAt": "2026-04-28T08:38:28.848Z",
+      "updatedAt": "2026-04-28T08:38:28.849Z"
+    },
+    {
+      "id": "doc-1777365508852-8w2p1p",
+      "title": "Updated Test Plan",
+      "ownerId": "u-alex",
+      "content": "<h2>Scope</h2><ul><li>Core first</li></ul>",
+      "sharedWith": [
+        "u-sam"
+      ],
+      "attachments": [],
+      "createdAt": "2026-04-28T08:38:28.852Z",
+      "updatedAt": "2026-04-28T08:38:28.858Z"
+    }
+  ]
+}

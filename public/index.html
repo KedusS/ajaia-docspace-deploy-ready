@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DocSpace</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Ajaia AI Delivery</p>
+        <h1>DocSpace</h1>
+      </div>
+      <label class="user-switcher">Review as
+        <select id="userSelect" aria-label="Switch demo user"><option>Loading users...</option></select>
+      </label>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar" aria-label="Documents">
+        <div class="sidebar-header">
+          <h2>Documents</h2>
+          <button id="newDocBtn">New</button>
+        </div>
+        <div class="import-card">
+          <label for="fileInput">Import .txt or .md</label>
+          <input id="fileInput" type="file" accept=".txt,.md,.markdown,text/plain,text/markdown" />
+          <p>Turns a file into an editable document. Unsupported files are rejected clearly.</p>
+        </div>
+        <div class="legend"><span class="pill owned">Owned</span><span class="pill shared">Shared</span></div>
+        <ul id="docList" class="doc-list"></ul>
+      </aside>
+
+      <section class="editor-panel" aria-label="Editor">
+        <div id="emptyState" class="empty-state">
+          <h2>Select or create a document</h2>
+          <p>Use the seeded users to test ownership and sharing. Alex already owns a welcome document shared with Riley.</p>
+        </div>
+
+        <form id="editorForm" class="editor hidden">
+          <div class="editor-meta">
+            <label>Title
+              <input id="titleInput" maxlength="80" required />
+            </label>
+            <div class="meta-line" id="accessLabel"></div>
+          </div>
+
+          <div class="toolbar" role="toolbar" aria-label="Formatting tools">
+            <button type="button" data-command="bold"><strong>B</strong></button>
+            <button type="button" data-command="italic"><em>I</em></button>
+            <button type="button" data-command="underline"><u>U</u></button>
+            <button type="button" data-command="formatBlock" data-value="h1">H1</button>
+            <button type="button" data-command="formatBlock" data-value="h2">H2</button>
+            <button type="button" data-command="insertUnorderedList">Bullets</button>
+            <button type="button" data-command="insertOrderedList">Numbers</button>
+          </div>
+
+          <div id="editor" class="content-editor" contenteditable="true" aria-label="Document content"></div>
+
+          <div class="actions">
+            <button id="saveBtn" type="submit">Save changes</button>
+            <p id="saveStatus" role="status" aria-live="polite"></p>
+          </div>
+
+          <section id="sharePanel" class="share-panel">
+            <h3>Share</h3>
+            <p>Owners can grant document access to another seeded user.</p>
+            <div class="share-row">
+              <select id="shareSelect" aria-label="Choose user to share with"></select>
+              <button id="shareBtn" type="button">Grant access</button>
+            </div>
+          </section>
+        </form>
+      </section>
+    </main>
+    <div id="toast" class="toast" role="alert"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
